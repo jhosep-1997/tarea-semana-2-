@@ -1,0 +1,421 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --rojo:     #e63946;
+  --amarillo: #f4d03f;
+  --azul:     #457b9d;
+  --oscuro:   #0d0d1a;
+  --carta:    rgba(255,255,255,0.05);
+  --borde:    rgba(255,255,255,0.1);
+  --texto:    rgba(255,255,255,0.85);
+  --apagado:  rgba(255,255,255,0.4);
+}
+
+body {
+  font-family: 'Righteous', cursive;
+  background-color: var(--oscuro);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+
+/* ===========================
+   NAVBAR — FLEXBOX
+   Uso: justify-content + align-items
+   =========================== */
+.navbar {
+  display: flex;                      /* FLEXBOX */
+  align-items: center;                
+  justify-content: space-between;     
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar__logo {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  color: var(--rojo);
+  letter-spacing: 2px;
+}
+
+.navbar__links {
+  display: flex;                      /* FLEXBOX */
+  gap: 32px;
+  list-style: none;
+}
+
+.navbar__links a {
+  color: var(--apagado);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.navbar__links a:hover { color: #fff; }
+
+
+/* ===========================
+   HERO — CSS GRID
+   Uso: grid-template-columns para dividir texto e imagen
+   =========================== */
+.hero {
+  display: grid;                                  /* GRID */
+  grid-template-columns: 1fr 1fr;                 /* dos columnas iguales */
+  align-items: center;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 40px;
+}
+
+.hero__texto h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 28px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.hero__texto h1 span { color: var(--rojo); }
+
+.hero__texto p {
+  font-size: 15px;
+  color: var(--apagado);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.hero__btn {
+  display: inline-block;
+  background: var(--rojo);
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-family: 'Righteous', cursive;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.hero__btn:hover {
+  background: #c1121f;
+  transform: scale(1.05);
+}
+
+.hero__imagen {
+  text-align: center;
+}
+
+.hero__imagen img {
+  width: 100%;
+  max-width: 340px;
+  filter: drop-shadow(0 0 40px rgba(230,57,70,0.4));
+  animation: flotar 3s ease-in-out infinite;
+}
+
+
+/* ===========================
+   TIPOS — FLEXBOX
+   Uso: flex-wrap para que se acomoden solos
+   =========================== */
+.tipos {
+  max-width: 1100px;
+  margin: 0 auto 60px;
+  padding: 0 40px;
+}
+
+.tipos__titulo {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+  color: var(--apagado);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.tipos__lista {
+  display: flex;                      /* FLEXBOX */
+  flex-wrap: wrap;                    
+  gap: 12px;
+}
+
+.tipo-badge {
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 13px;
+  border: 1px solid var(--borde);
+  background: var(--carta);
+  transition: transform 0.2s;
+  cursor: default;
+}
+
+.tipo-badge:hover { transform: scale(1.08); }
+
+.tipo-badge--fuego  { border-color: #ff6b35; color: #ff6b35; }
+.tipo-badge--agua   { border-color: #4cc9f0; color: #4cc9f0; }
+.tipo-badge--planta { border-color: #57cc99; color: #57cc99; }
+.tipo-badge--electr { border-color: #f4d03f; color: #f4d03f; }
+.tipo-badge--psiqui { border-color: #c77dff; color: #c77dff; }
+.tipo-badge--hielo  { border-color: #90e0ef; color: #90e0ef; }
+
+
+/* ===========================
+   GRID DE POKÉMON — CSS GRID
+   Uso: grid-template-columns con auto-fill
+   =========================== */
+.pokedex {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 40px;
+}
+
+.pokedex__titulo {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 13px;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.pokedex__grid {
+  display: grid;                                          /* GRID */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));  /* columnas flexibles */
+  gap: 24px;
+}
+
+
+/* ===========================
+   CARD — FLEXBOX dentro de GRID
+   Uso: flex-direction column para apilar contenido
+   =========================== */
+.card {
+  display: flex;                      /* FLEXBOX dentro del grid */
+  flex-direction: column;             /* apila imagen, nombre, badge */
+  gap: 12px;
+  background: var(--carta);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 24px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.card:hover { transform: translateY(-8px); }
+
+.card--fire  { border-top: 3px solid #ff6b35; }
+.card--water { border-top: 3px solid #4cc9f0; }
+.card--grass { border-top: 3px solid #57cc99; }
+.card--elec  { border-top: 3px solid #f4d03f; }
+.card--psych { border-top: 3px solid #c77dff; }
+.card--ice   { border-top: 3px solid #90e0ef; }
+
+.card--fire:hover  { box-shadow: 0 16px 50px rgba(255,107,53,0.35); }
+.card--water:hover { box-shadow: 0 16px 50px rgba(76,201,240,0.35); }
+.card--grass:hover { box-shadow: 0 16px 50px rgba(87,204,153,0.35); }
+.card--elec:hover  { box-shadow: 0 16px 50px rgba(244,208,63,0.35); }
+.card--psych:hover { box-shadow: 0 16px 50px rgba(199,125,255,0.35); }
+.card--ice:hover   { box-shadow: 0 16px 50px rgba(144,224,239,0.35); }
+
+.card__numero {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  color: var(--apagado);
+  position: absolute;
+  top: 16px; right: 16px;
+}
+
+.card__img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  margin: 0 auto;
+  filter: grayscale(80%);
+  transition: filter 0.4s, transform 0.4s;
+}
+
+.card:hover .card__img {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+.card__nombre {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  color: #fff;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.card__badge {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: var(--apagado);
+  background: rgba(255,255,255,0.05);
+  border-radius: 30px;
+  padding: 4px 0;
+  border: 1px solid var(--borde);
+}
+
+
+/* ===========================
+   ENTRENADOR — CSS GRID
+   Uso: grid-template con áreas nombradas
+   =========================== */
+.entrenador {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 40px;
+}
+
+.entrenador__titulo {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 13px;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.entrenador__grid {
+  display: grid;                              /* GRID con áreas */
+  grid-template-columns: 200px 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "perfil nombre  stats"
+    "perfil bio     stats";
+  gap: 20px;
+  background: var(--carta);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.entrenador__perfil {
+  grid-area: perfil;                          /* área nombrada */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.entrenador__avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rojo), #c1121f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 32px;
+}
+
+.entrenador__nivel {
+  font-size: 12px;
+  color: var(--amarillo);
+  letter-spacing: 2px;
+}
+
+.entrenador__nombre {
+  grid-area: nombre;
+  align-self: end;
+}
+
+.entrenador__nombre h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.entrenador__nombre p {
+  font-size: 13px;
+  color: var(--apagado);
+}
+
+.entrenador__bio {
+  grid-area: bio;
+  align-self: start;
+}
+
+.entrenador__bio p {
+  font-size: 14px;
+  color: var(--apagado);
+  line-height: 1.8;
+  background: rgba(255,255,255,0.03);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+}
+
+.entrenador__stats {
+  grid-area: stats;
+  display: flex;                              /* FLEXBOX dentro del grid */
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat__nombre {
+  font-size: 12px;
+  color: var(--apagado);
+  min-width: 90px;
+}
+
+.stat__barra-fondo {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.stat__barra {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.8s ease;
+}
+
+.stat__valor {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  color: #fff;
+  min-width: 30px;
+  text-align: right;
+}
+
+
+/* ===========================
+   FOOTER — FLEXBOX
+   =========================== */
+.footer {
+  display: flex;                              /* FLEXBOX */
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  border-top: 1px solid var(--borde);
+  font-size: 13px;
+  color: var(--apagado);
+}
+
+.footer span { color: var(--rojo); }
+
+
+  
+
